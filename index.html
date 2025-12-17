@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Meteorología Aeronáutica – Set 3 (100)</title>
+
+<style>
+body{font-family:Arial;background:#ededed;margin:0;padding:15px}
+.container{max-width:950px;margin:auto;background:#fff;padding:20px;border-radius:8px}
+.question{margin-bottom:18px}
+label{display:block;padding:6px;border-radius:4px;cursor:pointer}
+.correct{background:#c8f7c5}
+.wrong{background:#f7c5c5}
+.explanation{font-size:0.9em;margin-top:5px}
+button{padding:12px;font-size:16px;margin-top:20px;width:100%}
+#final{display:none;text-align:center}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h2>Quiz Meteorología Aeronáutica – SET 3 (100 preguntas)</h2>
+<div id="quiz"></div>
+<button onclick="finishTest()">Finalizar test</button>
+<div id="final">
+<h3 id="score"></h3>
+<h2 id="result"></h2>
+</div>
+</div>
+
+<script>
+const questions = [
+
+/* ================= ATMÓSFERA / FÍSICA ================= */
+
+{q:"1. La presión atmosférica en superficie depende directamente de:",o:["Velocidad del viento","Masa de aire sobre el punto","Radiación solar","Latitud"],c:1,e:"Es el peso de la columna de aire."},
+{q:"2. Una columna de aire caliente es más alta porque:",o:["Pesa más","Es menos densa","Tiene más vapor","Tiene más presión"],c:1,e:"El aire caliente se expande."},
+{q:"3. La expansión del aire caliente provoca:",o:["Aumento de presión","Descensos","Ascensos","Inversión"],c:2,e:"Menor densidad → ascenso."},
+{q:"4. El enfriamiento adiabático ocurre cuando:",o:["Hay intercambio de calor","No hay intercambio de calor","Aumenta presión","Hay condensación"],c:1,e:"Proceso sin intercambio térmico."},
+{q:"5. El aire seco obedece a la ecuación:",o:["Bernoulli","Clausius-Clapeyron","Gases ideales","Continuidad"],c:2,e:"Base física atmosférica."},
+
+/* ================= HUMEDAD AVANZADA ================= */
+
+{q:"6. El vapor de agua es importante porque:",o:["Aumenta presión","Reduce densidad","Controla estabilidad","Todas"],c:3,e:"Influye en múltiples procesos."},
+{q:"7. A igual presión, el aire más húmedo es:",o:["Más denso","Menos denso","Igual","Inestable siempre"],c:1,e:"Vapor pesa menos que aire seco."},
+{q:"8. La condensación libera:",o:["Frío","Energía cinética","Calor latente","Vapor"],c:2,e:"Clave en tormentas."},
+{q:"9. El calor latente favorece:",o:["Estabilidad","Inhibición","Convección","Inversión"],c:2,e:"Alimenta corrientes ascendentes."},
+{q:"10. Una HR del 50% indica:",o:["Aire seco","Mitad del vapor máximo","Condensación","Punto de rocío"],c:1,e:"Relación porcentual."},
+
+/* ================= ESTABILIDAD ================= */
+
+{q:"11. La estabilidad atmosférica depende principalmente de:",o:["Viento","Perfil térmico","Presión","Humedad"],c:1,e:"Gradiente térmico vertical."},
+{q:"12. Una inversión térmica implica:",o:["Ascensos","Turbulencia","Bloqueo vertical","Precipitación"],c:2,e:"Impide convección."},
+{q:"13. Las inversiones son más frecuentes:",o:["De día","Con viento fuerte","De noche","En tormentas"],c:2,e:"Enfriamiento radiativo."},
+{q:"14. Una atmósfera condicionalmente inestable:",o:["Siempre estable","Siempre inestable","Depende de saturación","No existe"],c:2,e:"Concepto clave de examen."},
+{q:"15. El aire estable favorece nubes:",o:["Cumuliformes","Convectivas","Estratiformes","Tormentosas"],c:2,e:"Desarrollo horizontal."},
+
+/* ================= VIENTO / DINÁMICA ================= */
+
+{q:"16. El viento se origina por:",o:["Rotación terrestre","Diferencias de presión","Temperatura","Humedad"],c:1,e:"Gradiente de presión."},
+{q:"17. El viento ageostrófico aparece por:",o:["Coriolis","Gradiente","Fricción","Latitud"],c:2,e:"Cerca de superficie."},
+{q:"18. La fricción provoca que el viento:",o:["Aumente velocidad","Cruce isobaras","Se haga geostrófico","Desaparezca"],c:1,e:"Hacia bajas presiones."},
+{q:"19. En una baja presión el aire en superficie:",o:["Diverge","Converge","Asciende solo en altura","Desciende"],c:1,e:"Convergencia superficial."},
+{q:"20. La divergencia en altura provoca:",o:["Altas","Descensos","Ascensos","Inversión"],c:2,e:"Refuerza bajas."},
+
+/* ================= MASAS DE AIRE ================= */
+
+{q:"21. Una masa de aire se define por:",o:["Temperatura uniforme","Humedad uniforme","Origen homogéneo","Todas"],c:3,e:"Concepto completo."},
+{q:"22. Las masas tropicales se caracterizan por:",o:["Frío","Alta densidad","Calor","Baja temperatura"],c:2,e:"Origen latitudinal."},
+{q:"23. Una masa marítima polar es:",o:["Fría y seca","Cálida y seca","Fría y húmeda","Cálida y húmeda"],c:2,e:"Combinación típica."},
+{q:"24. La transformación de una masa ocurre por:",o:["Desplazamiento","Contacto superficie","Latitud","Presión"],c:1,e:"Adquisición de propiedades."},
+{q:"25. Una masa continental gana humedad al:",o:["Subir","Moverse","Pasar sobre mar","Enfriarse"],c:2,e:"Transformación."},
+
+/* ================= FRENTES ================= */
+
+{q:"26. Un frente es:",o:["Una nube","Zona de contacto","Una masa","Una tormenta"],c:1,e:"Zona de transición."},
+{q:"27. El aire que asciende en un frente cálido es:",o:["Frío","Cálido","Seco","Descendente"],c:1,e:"Deslizamiento suave."},
+{q:"28. El aire que asciende en un frente frío es:",o:["Cálido","Frío","Húmedo","Seco"],c:0,e:"Empujado violentamente."},
+{q:"29. La oclusión marca:",o:["Inicio","Máxima actividad","Madurez","Disipación"],c:3,e:"Fin del sistema."},
+{q:"30. Los frentes suelen asociarse a:",o:["Altas","Bajas","Dorsales","Inversiones"],c:1,e:"Ciclones."},
+
+/* ================= NUBES AVANZADAS ================= */
+
+{q:"31. Las nubes Ci están formadas por:",o:["Gotas","Cristales de hielo","Vapor","Aerosoles"],c:1,e:"Alta altitud."},
+{q:"32. Las nubes As indican:",o:["Buen tiempo","Cambio meteorológico","Tormenta","Estabilidad absoluta"],c:1,e:"Preludio frontal."},
+{q:"33. Los Sc se asocian a:",o:["Convección profunda","Capa baja","Jet","Frentes fríos"],c:1,e:"Estratocúmulos."},
+{q:"34. El Ns suele producir:",o:["Chubascos","Granizo","Lluvia persistente","Tornados"],c:2,e:"Amplia extensión."},
+{q:"35. El yunque del Cb indica:",o:["Disipación","Corriente descendente","Tropopausa","Granizo"],c:2,e:"Límite vertical."},
+
+/* ================= VISIBILIDAD ================= */
+
+{q:"36. La visibilidad meteorológica se reduce por:",o:["Nubes altas","Precipitación","Viento","Presión"],c:1,e:"Suspensión de partículas."},
+{q:"37. La bruma se diferencia de la niebla por:",o:["Color","Visibilidad mayor","Origen","Temperatura"],c:1,e:"Mayor alcance visual."},
+{q:"38. El humo afecta más a la visibilidad:",o:["De noche","Con viento","Con calma","En altura"],c:2,e:"Acumulación."},
+{q:"39. La visibilidad oblicua suele ser:",o:["Mayor","Igual","Menor","Irrelevante"],c:2,e:"Trayectoria visual."},
+{q:"40. La niebla de evaporación ocurre cuando:",o:["Aire frío sobre agua cálida","Aire cálido sobre frío","Noche despejada","Frente frío"],c:0,e:"Ejemplo clásico."},
+
+/* ================= PRECIPITACIÓN ================= */
+
+{q:"41. El proceso Bergeron ocurre en:",o:["Nubes cálidas","Nubes frías","Estratos","Niebla"],c:1,e:"Cristales crecen."},
+{q:"42. La precipitación orográfica se debe a:",o:["Convección","Ascenso forzado","Frente","Inversión"],c:1,e:"Relieve."},
+{q:"43. La precipitación convectiva es:",o:["Uniforme","Intensa y localizada","Débil","Persistente"],c:1,e:"Chubascos."},
+{q:"44. El granizo requiere:",o:["Aire estable","Fuertes updrafts","Frío seco","Nubes bajas"],c:1,e:"Crecimiento vertical."},
+{q:"45. El virga es:",o:["Lluvia intensa","Precipitación evaporada","Granizo","Nieve"],c:1,e:"No llega al suelo."},
+
+/* ================= FENÓMENOS PELIGROSOS ================= */
+
+{q:"46. El engelamiento más peligroso ocurre en:",o:["Aire seco","Gotas superenfriadas","Cristales","Niebla seca"],c:1,e:"Adherencia fuerte."},
+{q:"47. La cizalladura puede ser:",o:["Horizontal","Vertical","Ambas","Ninguna"],c:2,e:"Cambio vectorial."},
+{q:"48. El microrreventón genera:",o:["Ascenso","Descenso intenso","Viento constante","Inversión"],c:1,e:"Muy peligroso."},
+{q:"49. La turbulencia orográfica aparece:",o:["Mar","Relieve","Jet","Tormentas"],c:1,e:"Efecto mecánico."},
+{q:"50. La turbulencia en aire claro se detecta:",o:["Visualmente","Radar","Difícilmente","Por lluvia"],c:2,e:"Sin nubes."},
+
+/* ================= TORMENTAS ================= */
+
+{q:"51. Una tormenta requiere:",o:["Inestabilidad","Humedad","Mecanismo ascenso","Todas"],c:3,e:"Condiciones básicas."},
+{q:"52. La fase de crecimiento del Cb se caracteriza por:",o:["Downdrafts","Updrafts","Precipitación","Granizo"],c:1,e:"Ascensos dominantes."},
+{q:"53. La fase madura del Cb incluye:",o:["Solo ascensos","Solo descensos","Ambos","Ninguno"],c:2,e:"Máximo riesgo."},
+{q:"54. La fase de disipación del Cb tiene:",o:["Updrafts","Downdrafts","Granizo","Yunque"],c:1,e:"Descensos dominantes."},
+{q:"55. Las líneas de turbonada suelen preceder a:",o:["Altas","Frentes fríos","Cálidos","Dorsales"],c:1,e:"Sistema frontal."},
+
+/* ================= CICLONES / TROPICALES ================= */
+
+{q:"56. Un ciclón tropical necesita:",o:["Aguas frías","Cizalladura fuerte","Aguas cálidas","Latitud alta"],c:2,e:"Energía térmica."},
+{q:"57. Los ciclones tropicales no se forman:",o:["Sobre tierra","Sobre agua cálida","En trópicos","En océanos"],c:0,e:"Pierden energía."},
+{q:"58. El ojo del huracán es:",o:["Zona más violenta","Zona calma","Zona fría","Zona lluviosa"],c:1,e:"Relativa calma."},
+{q:"59. La presión central de un ciclón es:",o:["Alta","Normal","Muy baja","Variable"],c:2,e:"Indicador intensidad."},
+{q:"60. Los ciclones giran por:",o:["Gradiente","Coriolis","Fricción","Temperatura"],c:1,e:"Efecto rotación."},
+
+/* ================= APLICACIÓN OPERACIONAL ================= */
+
+{q:"61. El METAR informa de:",o:["Pronóstico","Observación","Clima","Tendencia larga"],c:1,e:"Estado observado."},
+{q:"62. El TAF es:",o:["Observación","Pronóstico","Aviso","Carta"],c:1,e:"Previsión aeródromo."},
+{q:"63. El SPECI se emite cuando:",o:["Hora fija","Cambio significativo","Cada hora","Por rutina"],c:1,e:"Evento relevante."},
+{q:"64. El viento en METAR se da en:",o:["km/h","m/s","kt","mph"],c:2,e:"Nudos."},
+{q:"65. La visibilidad en METAR se expresa en:",o:["NM","km","m","ft"],c:2,e:"Metros."},
+
+/* ================= ALTITUD / DENSIDAD ================= */
+
+{q:"66. La altitud densidad aumenta cuando:",o:["Baja T","Alta presión","Alta T","Aire frío"],c:2,e:"Peor rendimiento."},
+{q:"67. El aire menos denso provoca:",o:["Más sustentación","Menos rendimiento","Mejor motor","Menos consumo"],c:1,e:"Crítico en despegue."},
+{q:"68. A igual altitud, menor presión implica:",o:["Más densidad","Menos densidad","Igual","Mejor visibilidad"],c:1,e:"Aire más ligero."},
+{q:"69. La altitud presión se calcula usando:",o:["QFE","QNH","1013,25","Temperatura"],c:2,e:"Referencia estándar."},
+{q:"70. La altitud verdadera difiere por:",o:["Presión","Temperatura","Viento","Latitud"],c:1,e:"Error térmico."},
+
+/* ================= EFECTOS LOCALES ================= */
+
+{q:"71. El efecto föhn produce:",o:["Aire frío","Aire húmedo","Aire cálido seco","Tormentas"],c:2,e:"Descenso adiabático."},
+{q:"72. El viento valle-montaña es:",o:["Catabático","Anabático","Geostrófico","Jet"],c:1,e:"Diurno."},
+{q:"73. El viento montaña-valle es:",o:["Diurno","Nocturno","Marino","Convectivo"],c:1,e:"Enfriamiento nocturno."},
+{q:"74. Las brisas son vientos:",o:["Sin gradiente","Locales","Globales","En altura"],c:1,e:"Escala pequeña."},
+{q:"75. Las brisas requieren:",o:["Relieve","Contraste térmico","Frentes","Jet"],c:1,e:"Diferencias T."},
+
+/* ================= EXAMEN FINO ================= */
+
+{q:"76. La subsidencia en altura produce:",o:["Nubes","Disolución nubosa","Tormentas","Granizo"],c:1,e:"Cielos despejados."},
+{q:"77. Una dorsal en altura favorece:",o:["Inestabilidad","Mal tiempo","Estabilidad","Convección"],c:2,e:"Buen tiempo."},
+{q:"78. Una vaguada en altura favorece:",o:["Altas","Descensos","Ascensos","Inversión"],c:2,e:"Tiempo activo."},
+{q:"79. La tropopausa es más alta en:",o:["Polos","Latitudes medias","Trópicos","Invierno"],c:2,e:"Zona tropical."},
+{q:"80. La tropopausa es más baja en:",o:["Trópicos","Verano","Polos","Ecuador"],c:2,e:"Regiones frías."},
+
+/* ================= SEGURIDAD ================= */
+
+{q:"81. La combinación más peligrosa para vuelo es:",o:["Baja T","Alta humedad + inestabilidad","Alta presión","Viento débil"],c:1,e:"Tormentas."},
+{q:"82. El factor meteo más limitante en aproximación es:",o:["Presión","Temperatura","Visibilidad","Humedad"],c:2,e:"Mínimos."},
+{q:"83. La niebla más persistente suele ser:",o:["Radiación","Advección","Evaporación","Orográfica"],c:1,e:"Difícil disipar."},
+{q:"84. El hielo en carburador se produce con:",o:["Frío extremo","Alta humedad","Aire seco","Altura"],c:1,e:"Enfriamiento local."},
+{q:"85. La lluvia engelante ocurre con:",o:["T<0 en nube","T<0 en superficie","T>0 siempre","Aire seco"],c:1,e:"Muy peligrosa."},
+
+/* ================= FINAL ================= */
+
+{q:"86. El viento en altura es más fuerte porque:",o:["Más fricción","Menos fricción","Más humedad","Más presión"],c:1,e:"Capa libre."},
+{q:"87. La visibilidad RVR se refiere a:",o:["En ruta","En pista","En altura","Horizontal"],c:1,e:"Operaciones CAT."},
+{q:"88. El viento cruzado afecta más a:",o:["Crucero","Aterrizaje","Vuelo alto","Planeo"],c:1,e:"Control direccional."},
+{q:"89. El viento de cola en despegue:",o:["Ayuda","No afecta","Perjudica","Es neutro"],c:2,e:"Mayor distancia."},
+{q:"90. El viento de frente en aterrizaje:",o:["Aumenta carrera","Reduce carrera","No influye","Es peligroso"],c:1,e:"Ventaja operativa."},
+
+{q:"91. El fenómeno más peligroso en tormenta es:",o:["Lluvia","Turbulencia","Granizo","Cizalladura"],c:3,e:"Windshear."},
+{q:"92. La turbulencia severa puede causar:",o:["Incomodidad","Pérdida control","Nada","Solo ruido"],c:1,e:"Riesgo estructural."},
+{q:"93. El radar meteorológico detecta:",o:["Nubes","Precipitación","Viento","Presión"],c:1,e:"Ecos de lluvia."},
+{q:"94. Las zonas sin eco no garantizan:",o:["Calma","Ausencia turbulencia","Buen tiempo","Visibilidad"],c:1,e:"CAT invisible."},
+{q:"95. El cumulonimbo debe evitarse:",o:["Por arriba","Por debajo","Por dentro","Por todos lados"],c:3,e:"Regla básica."},
+
+{q:"96. El aire estable suele presentar:",o:["Torres","Nubes planas","Cb","Granizo"],c:1,e:"Estratos."},
+{q:"97. El aire inestable suele presentar:",o:["Capas","Estratos","Cúmulos","Ns"],c:2,e:"Convección."},
+{q:"98. El factor clave para tormentas es:",o:["Presión","Viento","Inestabilidad","Latitud"],c:2,e:"Motor principal."},
+{q:"99. La meteorología afecta al vuelo:",o:["Solo en tierra","Solo en ruta","En todas las fases","Solo en despegue"],c:2,e:"Siempre."},
+{q:"100. El conocimiento meteorológico es esencial para:",o:["Pilotos","ATC","Planificación","Todas"],c:3,e:"Seguridad operacional."}
+
+];
+
+let score=0;
+let answered=Array(questions.length).fill(false);
+const quiz=document.getElementById("quiz");
+
+questions.forEach((q,i)=>{
+ let d=document.createElement("div");
+ d.className="question";
+ d.innerHTML=`<b>${q.q}</b>`;
+ q.o.forEach((opt,j)=>{
+  d.innerHTML+=`<label><input type="radio" name="q${i}" onclick="answer(${i},${j})"> ${opt}</label>`;
+ });
+ d.innerHTML+=`<div class="explanation" id="e${i}"></div>`;
+ quiz.appendChild(d);
+});
+
+function answer(i,j){
+ if(answered[i]) return;
+ answered[i]=true;
+ const labels=document.getElementsByName("q"+i);
+ labels.forEach((l,k)=>{
+  if(k===questions[i].c) l.parentNode.classList.add("correct");
+  if(k===j && j!==questions[i].c) l.parentNode.classList.add("wrong");
+ });
+ score += (j===questions[i].c)?1:-0.33;
+ document.getElementById("e"+i).innerText=questions[i].e;
+}
+
+function finishTest(){
+ document.getElementById("final").style.display="block";
+ let f=Math.max(0,score).toFixed(2);
+ document.getElementById("score").innerText=`Nota final: ${f} / 100`;
+ document.getElementById("result").innerText=f>=50?"APROBADO":"SUSPENSO";
+}
+</script>
+</body>
+</html>
